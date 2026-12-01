@@ -56,6 +56,9 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public float hotCutoff = 0.5f;
     public float coldCutoff = 0.4f;
 
+    public AnimationCurve MountainCurve;
+    public AnimationCurve landCurve;
+
 
 
 
@@ -92,8 +95,10 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
             details = 10;
 
             //Vector3 scaleChange = new Vector3(1, (3f*heightP), 1);
-            float heightlerp = Mathf.Lerp(0.25f, 1f, heightP);
-            Vector3 scaleChange = new Vector3(1, (Mathf.SmoothStep(.25f, 5f, heightP)), 1);
+            float heightlerp = Mathf.Lerp(0f, 1f, heightP);
+            //heightCurve.Evaluate(heightlerp);
+            float newlerp = landCurve.Evaluate(heightlerp);
+            Vector3 scaleChange = new Vector3(1, newlerp, 1);
             transform.localScale = scaleChange;
             transform.position = new Vector3(transform.position.x, transform.position.y + .25f + (heightP * 0.5f), transform.position.z);
             SetTemp(tempP);
@@ -104,8 +109,12 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
         else
         {
             details = 20;
-            //Vector3 scaleChange = new Vector3(1, (6f*heightP), 1);
-            Vector3 scaleChange = new Vector3(1, (Mathf.SmoothStep(5f, 15f, heightP)), 1);
+            float heightlerp = Mathf.Lerp(0f, 1f, heightP);
+            
+            float newlerp = MountainCurve.Evaluate(heightlerp);
+            Debug.Log(heightlerp + " " + newlerp);
+            Vector3 scaleChange = new Vector3(1, newlerp, 1);
+
             transform.localScale = scaleChange;
             transform.position = new Vector3(transform.position.x, transform.position.y +.5f + (heightP * 0.5f), transform.position.z);
             SetTemp(tempP);

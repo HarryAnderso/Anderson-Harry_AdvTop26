@@ -1,8 +1,9 @@
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class TerrainGenerator :  GridSpawner 
+public class TerrainGenerator :  MonoBehaviour 
 {
 
   
@@ -12,11 +13,20 @@ public class TerrainGenerator :  GridSpawner
 
     public float heightmultiplier = 1.0f;
 
+    public List<GameObject> terraintileList;
+
     private Terrain terrain;
+    private int width;
+    private int length;
+    public GameObject gridSpawner;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gridSpawner = GameObject.Find("GridSpawner");
         terrain = GetComponent<Terrain>();
+        width = gridSpawner.GetComponent<GridSpawner>().width;
+        length = gridSpawner.GetComponent<GridSpawner>().length;
+
         //GenerateTerrain();
     }
 
@@ -28,6 +38,12 @@ public class TerrainGenerator :  GridSpawner
             
             GenerateTerrain();  
         }
+
+        if (terraintileList.Count == 0)
+        {
+            //Debug.Log(gridSpawner.GetComponent<GridSpawner>().tileList.Count);
+            terraintileList = gridSpawner.GetComponent<GridSpawner>().tileList;
+        }
     }
 
     void GenerateTerrain()
@@ -35,11 +51,11 @@ public class TerrainGenerator :  GridSpawner
         //Debug.Log("f");
         float[,] heights = new float[width, length];
 
-        if(tileList.Count == 0)
+        if(terraintileList.Count == 0)
         {
             Debug.Log("Fuck");
         }
-        foreach (GameObject tile in tileList)
+        foreach (GameObject tile in terraintileList)
         {
             Debug.Log("f");
             //float xCoord = (tile.transform.position.x + perlinOffset) / scale;

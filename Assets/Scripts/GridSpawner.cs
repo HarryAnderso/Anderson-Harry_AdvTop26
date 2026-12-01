@@ -19,6 +19,8 @@ public class GridSpawner : MonoBehaviour
     private float highest =0;
     private float lowest =1;
     private float temp;
+    public AnimationCurve MountainCurve;
+    public AnimationCurve landCurve;
 
     public List<GameObject> tileList;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -61,6 +63,9 @@ public class GridSpawner : MonoBehaviour
                 newtile.GetComponent<PerlinGenerator>().SeaCutoff = SeaCutoff;
                 newtile.GetComponent<PerlinGenerator>().hotCutoff = hotCutoff;
                 newtile.GetComponent<PerlinGenerator>().coldCutoff = coldCutoff;
+                newtile.GetComponent<PerlinGenerator>().MountainCurve = MountainCurve;
+                newtile.GetComponent<PerlinGenerator>().landCurve = landCurve;
+
 
             }
         }
