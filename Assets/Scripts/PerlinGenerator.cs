@@ -17,6 +17,23 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Mountain_normal,
         Mountain_cold,
         Sea,
+
+        Tundra,
+        Taiga,
+        Temperate_Forest,
+        Temperate_Grassland,
+        Temperate_Desert,
+        Hot_Forest,
+        Hot_Grassland,
+        Hot_Desert,
+    }
+
+    enum SubEnviorment
+    {
+        Arctic,
+        Subarctic,
+        Temperate,
+        Tropical,
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Material[] materials;
@@ -51,10 +68,18 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [Header("Environment Paramaters")]
     [SerializeField]
     Environment localenvironment;
+    SubEnviorment localsubenviorment;
     public float MountainCutoff = 0.5f;
     public float SeaCutoff = 0.4f;
     public float hotCutoff = 0.5f;
     public float coldCutoff = 0.4f;
+
+    public float arcticCutoff = .25f;
+    public float subarcticCutoff = .5f;
+    public float temperateCutoff = .75f;
+
+    public float forestCutoff = .33f;
+    public float grasslandCutoff = .67f;
 
     public AnimationCurve MountainCurve;
     public AnimationCurve landCurve;
@@ -292,5 +317,45 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
         return tempsimplex;
     }
 
+
+     void SetSubEnviorment()
+     {
+            if(tempP < arcticCutoff)
+            {
+                localsubenviorment = SubEnviorment.Arctic;
+            }
+            else if (tempP < subarcticCutoff)
+            {
+                localsubenviorment = SubEnviorment.Subarctic;
+            }
+            else if (tempP < temperateCutoff)
+            {
+                localsubenviorment = SubEnviorment.Temperate;
+            }
+            else
+            {
+                localsubenviorment = SubEnviorment.Tropical;
+            }
+     }
+
+    void SetEnviorment()
+    {
+        switch(localsubenviorment)
+        {
+            case SubEnviorment.Arctic:
+                localenvironment = Environment.Tundra; break;
+            case SubEnviorment.Subarctic:
+                localenvironment = Environment.Taiga; break;
+            case SubEnviorment.Temperate:
+                if (moistureP > forestCutoff) localenvironment = Environment.Temperate_Forest;
+                else if (moistureP > grasslandCutoff) localenvironment = Environment.Temperate_Grassland;
+                else localenvironment = Environment.Temperate_Desert; break;
+            case SubEnviorment.Tropical:
+                if (moistureP > forestCutoff) localenvironment = Environment.Hot_Forest;
+                else if (moistureP > grasslandCutoff) localenvironment = Environment.Hot_Grassland;
+                else localenvironment = Environment.Hot_Desert; break;
+
+        }
+    }
 
 }
