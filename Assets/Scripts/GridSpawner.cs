@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEditor.ShaderGraph.Internal;
 
 public class GridSpawner : MonoBehaviour
 {
@@ -10,11 +11,19 @@ public class GridSpawner : MonoBehaviour
     [Header("Perlin Parameters")]
     public float perlinLandScale = 10.0f;
     public float perlinTempScale = 10.0f;
+    public float perlinMoistScale = 10.0f;
     public float perlinOffset = 0.0f;
     public float MountainCutoff = 0.5f;
     public float SeaCutoff = 0.4f;
     public float hotCutoff = 0.5f;
     public float coldCutoff = 0.4f;
+
+    public float arcticCutoff = .25f;
+    public float subarcticCutoff = .5f;
+    public float temperateCutoff = .75f;
+
+    public float forestCutoff = .33f;
+    public float grasslandCutoff = .67f;
 
     private float highest =0;
     private float lowest =1;
@@ -66,6 +75,12 @@ public class GridSpawner : MonoBehaviour
                 newtile.GetComponent<PerlinGenerator>().coldCutoff = coldCutoff;
                 newtile.GetComponent<PerlinGenerator>().MountainCurve = MountainCurve;
                 newtile.GetComponent<PerlinGenerator>().landCurve = landCurve;
+                newtile.GetComponent<PerlinGenerator>().arcticCutoff = arcticCutoff;
+                newtile.GetComponent<PerlinGenerator>().subarcticCutoff = subarcticCutoff;
+                newtile.GetComponent<PerlinGenerator>().temperateCutoff = temperateCutoff;
+                newtile.GetComponent<PerlinGenerator>().forestCutoff = forestCutoff;
+                newtile.GetComponent<PerlinGenerator>().grasslandCutoff = grasslandCutoff;
+                newtile.GetComponent<PerlinGenerator>().perlinMoistScale = perlinMoistScale;
 
 
             }

@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 using Unity.Mathematics;
 public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    enum Environment
+    public enum Environment
     {
         Level_hot,
         Level_normal,
@@ -26,9 +26,11 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Hot_Forest,
         Hot_Grassland,
         Hot_Desert,
+
+        Mountain,
     }
 
-    enum SubEnviorment
+   public  enum SubEnviorment
     {
         Arctic,
         Subarctic,
@@ -63,6 +65,8 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public float perlinseed = 0f;
     public float perlinLandScale = 10.0f;
     public float perlinTempScale = 10.0f;
+
+    public float perlinMoistScale = 10.0f;
 
 
     [Header("Environment Paramaters")]
@@ -126,10 +130,12 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
             Vector3 scaleChange = new Vector3(1, newlerp, 1);
             transform.localScale = scaleChange;
             transform.position = new Vector3(transform.position.x, transform.position.y + .25f + (heightP * 0.5f), transform.position.z);
-            SetTemp(tempP);
-            SetFertility(fertP);
-            SetMoisture(moistureP);
+ 
+           
             SetEnvironment();
+
+            SetSubEnviorment();
+            SetEnviorment2();
         }
         else
         {
@@ -137,15 +143,16 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
             float heightlerp = Mathf.Lerp(0f, 1f, heightP);
             
             float newlerp = MountainCurve.Evaluate(heightlerp);
-            Debug.Log(heightlerp + " " + newlerp);
+            //Debug.Log(heightlerp + " " + newlerp);
             Vector3 scaleChange = new Vector3(1, newlerp, 1);
 
             transform.localScale = scaleChange;
             transform.position = new Vector3(transform.position.x, transform.position.y +.5f + (heightP * 0.5f), transform.position.z);
-            SetTemp(tempP);
-            SetFertility(fertP);
-            SetMoisture(moistureP);
+
+           
             SetEnvironment();
+
+            localenvironment = Environment.Mountain;
         }
 
 
@@ -161,10 +168,12 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
                 GetComponent<MeshRenderer>().material = materials[3]; break;
             case Environment.Mountain_cold:
                 GetComponent<MeshRenderer>().material = materials[6]; break;
-            case Environment.Mountain_normal:
+            case Environment.Mountain:
                 GetComponent<MeshRenderer>().material = materials[4]; break;
             case Environment.Mountain_hot:
                 GetComponent<MeshRenderer>().material = materials[5]; break;
+
+
         }
 
 
@@ -183,53 +192,11 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
             ToolTipTextChange();
         }
     }
-    public void SetTemp(float t)
-    {
-        if (t < .4)
-        {
+   
 
-            details += 1;
+    
 
-        }
-        else if (t < .5)
-        {
-            
-            details += 2;
-           
-        }
-    }
-
-    public void SetFertility(float t)
-    {
-        if (t < .4)
-        {
-
-            //details += 1;
-
-        }
-        else if (t < .5)
-        {
-
-           //details += 2;
-
-        }
-    }
-
-    public void SetMoisture(float t)
-    {
-        if (t < .4)
-        {
-
-            //details += 1;
-
-        }
-        else if (t < .5)
-        {
-
-            //details += 2;
-
-        }
-    }
+    
 
     public void SetEnvironment()
     {
@@ -338,7 +305,7 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
             }
      }
 
-    void SetEnviorment()
+    void SetEnviorment2()
     {
         switch(localsubenviorment)
         {
