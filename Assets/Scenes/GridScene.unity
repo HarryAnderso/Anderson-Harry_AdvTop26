@@ -662,7 +662,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!154 &1627599928
 TerrainCollider:
   m_ObjectHideFlags: 0
@@ -891,11 +891,17 @@ MonoBehaviour:
   length: 100
   perlinLandScale: 45
   perlinTempScale: 45
+  perlinMoistScale: 45
   perlinOffset: 0
   MountainCutoff: 0.8
   SeaCutoff: 0.4
   hotCutoff: 0.7
   coldCutoff: 0.4
+  arcticCutoff: 0.25
+  subarcticCutoff: 0.5
+  temperateCutoff: 0.75
+  forestCutoff: 0.67
+  grasslandCutoff: 0.33
   MountainCurve:
     serializedVersion: 2
     m_Curve:

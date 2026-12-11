@@ -158,20 +158,43 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         switch(localenvironment)
         {
-            case Environment.Sea:
-                GetComponent<MeshRenderer>().material = materials[0]; break;
-            case Environment.Level_cold:
-                GetComponent<MeshRenderer>().material = materials[2]; break;
-            case Environment.Level_normal:
-                GetComponent<MeshRenderer>().material = materials[1]; break;
-            case Environment.Level_hot:
-                GetComponent<MeshRenderer>().material = materials[3]; break;
-            case Environment.Mountain_cold:
-                GetComponent<MeshRenderer>().material = materials[6]; break;
+            //case Environment.Sea:
+            //    GetComponent<MeshRenderer>().material = materials[0]; break;
+            //case Environment.Level_cold:
+            //    GetComponent<MeshRenderer>().material = materials[2]; break;
+            //case Environment.Level_normal:
+            //    GetComponent<MeshRenderer>().material = materials[1]; break;
+            //case Environment.Level_hot:
+            //    GetComponent<MeshRenderer>().material = materials[3]; break;
+            //case Environment.Mountain_cold:
+            //    GetComponent<MeshRenderer>().material = materials[6]; break;
+            //case Environment.Mountain:
+            //    GetComponent<MeshRenderer>().material = materials[4]; break;
+            //case Environment.Mountain_hot:
+            //    GetComponent<MeshRenderer>().material = materials[5]; break;
             case Environment.Mountain:
+                GetComponent<MeshRenderer>().material = materials[0]; break;
+            case Environment.Tundra:
+                GetComponent<MeshRenderer>().material = materials[2]; break;
+            case Environment.Taiga:
+                GetComponent<MeshRenderer>().material = materials[3]; break;
+            case Environment.Temperate_Desert:
+                GetComponent<MeshRenderer>().material = materials[6]; break;
+            case Environment.Temperate_Forest:
                 GetComponent<MeshRenderer>().material = materials[4]; break;
-            case Environment.Mountain_hot:
+            case Environment.Temperate_Grassland:
                 GetComponent<MeshRenderer>().material = materials[5]; break;
+            case Environment.Hot_Desert:
+                GetComponent<MeshRenderer>().material = materials[9]; break;
+            case Environment.Hot_Forest:
+                GetComponent<MeshRenderer>().material = materials[7]; break;
+            case Environment.Hot_Grassland:
+                GetComponent<MeshRenderer>().material = materials[8]; break;
+            case Environment.Sea:
+                GetComponent<MeshRenderer>().material = materials[1]; break;
+
+
+
 
 
         }
@@ -271,7 +294,7 @@ public class PerlinGenerator : MonoBehaviour, IPointerEnterHandler, IPointerExit
         heightP = SimplexEQ(0f, perlinLandScale);
         tempP = SimplexEQ(1000f, perlinTempScale);
         fertP = SimplexEQ(500f, 1);
-        moistureP = SimplexEQ(2000f, 1);
+        moistureP = SimplexEQ(2000f, perlinMoistScale);
 
 
     }

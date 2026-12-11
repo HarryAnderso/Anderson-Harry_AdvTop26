@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9fba56d8f6b6deb4cb602c97d5d901c4, type: 2}
+  - {fileID: 2100000, guid: eaf79c83f062d8c4ca2a8080da918aa7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -126,16 +126,48 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PerlinGenerator
   materials:
-  - {fileID: 2100000, guid: 73f6f43aa381b4c42add7457dc806591, type: 2}
-  - {fileID: 2100000, guid: ef395e1cc03cda949abc31fae527d6cd, type: 2}
-  - {fileID: 2100000, guid: 8d8dd3cce436f614aa09462d9d20ba6e, type: 2}
-  - {fileID: 2100000, guid: 688f13bf723540341bb72a8aac797b40, type: 2}
-  - {fileID: 2100000, guid: aafcaf630a758c64b9ebfc6999bf63c5, type: 2}
-  - {fileID: 2100000, guid: 788d88a6cdf733241af711de190b16bd, type: 2}
-  - {fileID: 2100000, guid: eaf79c83f062d8c4ca2a8080da918aa7, type: 2}
+  - {fileID: 2100000, guid: 4e2f1151d61b35444800a1c759c8863f, type: 2}
+  - {fileID: 2100000, guid: e342014033d03b949a420da87da2712a, type: 2}
+  - {fileID: 2100000, guid: 9715ae2d2e1e8ce43b58e435de114517, type: 2}
+  - {fileID: 2100000, guid: 7b2233b306e3e264e901de37ed64432e, type: 2}
+  - {fileID: 2100000, guid: 85ae206c62d2994429fd93226a18b283, type: 2}
+  - {fileID: 2100000, guid: 026398b50e8192343a3af82d335268bb, type: 2}
+  - {fileID: 2100000, guid: 5db06a697f6e114459c1d0fa070be5f3, type: 2}
+  - {fileID: 2100000, guid: 83ca97a61e94b8e42b58d46788569164, type: 2}
+  - {fileID: 2100000, guid: 7165f790af125fa4983bc5bbe758a6b6, type: 2}
+  - {fileID: 2100000, guid: 820e14521646bcd4cb1d7f253c4caf6b, type: 2}
+  tooltip: {fileID: 0}
   xPos: 0
   zPos: 0
   heightP: 0
   tempP: 0
   fertP: 0
   moistureP: 0
+  textTimer: 0
+  textActive: 0
+  perlinseed: 0
+  perlinLandScale: 10
+  perlinTempScale: 10
+  perlinMoistScale: 10
+  localenvironment: 0
+  MountainCutoff: 0.5
+  SeaCutoff: 0.4
+  hotCutoff: 0.5
+  coldCutoff: 0.4
+  arcticCutoff: 0.25
+  subarcticCutoff: 0.5
+  temperateCutoff: 0.75
+  forestCutoff: 0.33
+  grasslandCutoff: 0.67
+  MountainCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  landCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
